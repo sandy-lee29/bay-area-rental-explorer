@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where Should I Rent? · Bay Area Rent, Affordability &amp; Commute</title>
+  <meta name="description" content="Interactive Tableau dashboards for comparing Bay Area city rents, commute times, rent relative to local income, and rent changes since 2020. UC Berkeley MIDS W209 final project.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ======================================================================
+       HEADER & NAVIGATION
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="#home">Where Should I Rent?</a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#rent-commute"><span class="nav-num">1</span> Rent &amp; Commute</a></li>
+          <li><a href="#affordability"><span class="nav-num">2</span> Affordability</a></li>
+          <li><a href="#trends"><span class="nav-num">3</span> Rent Trends</a></li>
+          <li><a href="#usability">Usability</a></li>
+          <li><a href="#about">About &amp; Data</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ====================================================================
+         HOME / INTRODUCTION
+         ==================================================================== -->
+    <section id="home" class="section section--intro">
+      <div class="container">
+        <p class="eyebrow">UC Berkeley MIDS · W209 Data Visualization · Fall 2026</p>
+        <h1>Where Should I Rent?</h1>
+        <p class="subtitle">Exploring rental affordability and commute tradeoffs in the Bay Area</p>
+        <div class="prose">
+          <p class="lede">
+            Choosing where to rent in the Bay Area means trading off cost, commute and
+            how quickly a place is changing. These three interactive dashboards let
+            current and prospective renters compare cities on the things
+            <em>they</em> care about. There is no single “best” city; the answer
+            depends on your priorities.
+          </p>
+        </div>
+
+        <ol class="journey" aria-label="Three-step exploration">
+          <li class="journey__step">
+            <a href="#rent-commute">
+              <span class="journey__num">1</span>
+              <span class="journey__title">Rent &amp; Commute</span>
+              <span class="journey__q">Which cities fit my rent budget and maximum average commute?</span>
+              <span class="journey__meta">70 cities · 2024</span>
+            </a>
+          </li>
+          <li class="journey__step">
+            <a href="#affordability">
+              <span class="journey__num">2</span>
+              <span class="journey__title">Rental Affordability</span>
+              <span class="journey__q">Does higher rent necessarily mean lower affordability relative to local income?</span>
+              <span class="journey__meta">70 cities · 2024</span>
+            </a>
+          </li>
+          <li class="journey__step">
+            <a href="#trends">
+              <span class="journey__num">3</span>
+              <span class="journey__title">Rent Trends</span>
+              <span class="journey__q">How have rents changed across cities and subregions since 2020?</span>
+              <span class="journey__meta">60 cities · Jan 2020–Aug 2026</span>
+            </a>
+          </li>
+        </ol>
+
+        <div class="prose">
+          <p class="note">
+            <strong>Before you start:</strong> the three dashboards are independent
+            Tableau workbooks. Selections made in one do not carry over to the others,
+            so re-select the cities you are interested in as you go. They also cover
+            slightly different sets of cities and time periods (see
+            <a href="#about-data">About &amp; Data</a>). These dashboards compare
+            <em>city-level</em> typical rents; they are not a listing search, a
+            personal commute calculator, or a home-buying tool.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 1 · RENT & COMMUTE EXPLORER
+         Owner: Sangmin Lee
+         Dashboard URL and size: js/config.js → dashboards.module1
+         ==================================================================== -->
+    <section id="rent-commute" class="section module" aria-labelledby="m1-title">
+      <div class="container">
+        <header class="module__header">
+          <p class="eyebrow">Module 1 · by Sangmin Lee</p>
+          <h2 id="m1-title">Rent &amp; Commute Explorer</h2>
+          <p class="module__question">Which cities fit my rent budget and maximum average commute time?</p>
+        </header>
+
+        <div class="module__intro">
+          <div class="prose">
+            <p>
+              Each dot is one of 70 Bay Area cities, placed by its 2024 average
+              monthly rent (horizontal axis) and its residents’ mean one-way commute
+              time (vertical axis). Set your own limits and the chart shows which
+              cities meet both.
+            </p>
+          </div>
+          <aside class="howto" aria-label="How to use Module 1">
+            <h3>How to use</h3>
+            <ol>
+              <li>Set your <strong>Rent Budget</strong> and <strong>Max Commute</strong>.</li>
+              <li>Among <em>unselected</em> cities, <span class="nowrap"><span class="swatch swatch--green" aria-hidden="true"></span>green</span>
+                  dots meet both criteria and <span class="nowrap"><span class="swatch swatch--gray" aria-hidden="true"></span>gray</span>
+                  dots do not. Use <strong>Preference Match</strong> to filter.</li>
+              <li>Choose up to three cities (City 1–3) to compare them side by side in the cards below the chart.
+                  <span class="nowrap"><span class="swatch swatch--orange" aria-hidden="true"></span>Orange</span>,
+                  <span class="nowrap"><span class="swatch swatch--red" aria-hidden="true"></span>red</span> and
+                  <span class="nowrap"><span class="swatch swatch--pink" aria-hidden="true"></span>pink</span> identify the selected
+                  cities <em>regardless</em> of whether they meet your preferences; each card shows its status.</li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+
+      <div class="viz" data-viz="module1">
+        <div class="viz__frame" tabindex="0" role="region" aria-label="Interactive Tableau dashboard: Rent and Commute Explorer (scrolls horizontally on narrow screens)">
+          <p class="viz__status" role="status">Interactive dashboard loads as you scroll here.</p>
+        </div>
+        <p class="viz__fallback">
+          <span class="viz__narrow-hint">This dashboard is 1200px wide. Scroll sideways within the frame, or</span>
+          <a data-viz-link="module1" href="#about-data" target="_blank" rel="noopener">Open in Tableau Public ↗</a>
+          <span class="viz__reset">Use <strong>Revert</strong> in the toolbar below the dashboard to reset.</span>
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="takeaways">
+          <div class="takeaways__col">
+            <h3>What to look for</h3>
+            <ul>
+              <li>Changing your budget or commute limit changes the <em>set</em> of matching cities. Try a tight budget with a generous commute, then the reverse.</li>
+              <li>Card colors (orange, red, pink) only identify City 1, 2 and 3. Whether a selected city fits your criteria is shown on its card with ✓/✗ and a status: <em>Meets both criteria</em>, <em>Over rent budget</em>, <em>Over commute limit</em> or <em>Exceeds both limits</em>.</li>
+            </ul>
+          </div>
+          <div class="takeaways__col caveats">
+            <h3>Keep in mind</h3>
+            <ul>
+              <li>Commute is the <strong>average one-way commute of a city’s residents</strong> (ACS 2020–2024), not the travel time to your workplace.</li>
+              <li>Rent is the 2024 average of Zillow’s typical market rent index for the city, not a specific listing or what current tenants pay.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="next-step">Found a few candidates? Next, check how their rents compare with what people in those cities earn. <a href="#affordability">Go to Rental Affordability →</a></p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 2 · RENTAL AFFORDABILITY EXPLORER
+         Owner: Arya Kapoor
+         Dashboard URL and size: js/config.js → dashboards.module2
+         ==================================================================== -->
+    <section id="affordability" class="section module" aria-labelledby="m2-title">
+      <div class="container">
+        <header class="module__header">
+          <p class="eyebrow">Module 2 · by Arya Kapoor</p>
+          <h2 id="m2-title">Rental Affordability Explorer</h2>
+          <p class="module__question">Does higher rent necessarily mean lower affordability relative to local income?</p>
+        </header>
+
+        <div class="module__intro">
+          <div class="prose">
+            <p>
+              This module compares each city’s 2024 typical rent with the median
+              household income of the people who live there:
+            </p>
+            <p class="formula">
+              Rent-to-income ratio (%) = 12 × typical monthly rent ÷ median annual household income × 100
+            </p>
+            <p>
+              The ranked bars list all 70 cities from lowest to highest ratio, with a
+              reference line at 30%. The scatter plot shows the two ingredients,
+              income and rent, colored by subregion: East Bay, North Bay,
+              Peninsula/SF and South Bay.
+            </p>
+          </div>
+          <aside class="howto" aria-label="How to use Module 2">
+            <h3>How to use</h3>
+            <ol>
+              <li>Read the bars from the top: <strong>lower ratio = rent takes a smaller share</strong> of the local median income.</li>
+              <li>Use <strong>Subregion</strong> and <strong>Compare cities</strong> to narrow the view. Both filters apply together; to see a whole subregion, set Compare cities to <strong>(All)</strong>.</li>
+              <li>Click <strong>Revert</strong> in the toolbar to reset all filters.</li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+
+      <div class="viz" data-viz="module2">
+        <div class="viz__frame" tabindex="0" role="region" aria-label="Interactive Tableau dashboard: Rental Affordability Explorer (scrolls horizontally on narrow screens)">
+          <p class="viz__status" role="status">Interactive dashboard loads as you scroll here.</p>
+        </div>
+        <p class="viz__fallback">
+          <span class="viz__narrow-hint">This dashboard is 1200px wide. Scroll sideways within the frame, or</span>
+          <a data-viz-link="module2" href="#about-data" target="_blank" rel="noopener">Open in Tableau Public ↗</a>
+          <span class="viz__reset">Use <strong>Revert</strong> in the toolbar below the dashboard to reset.</span>
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="takeaways">
+          <div class="takeaways__col">
+            <h3>What to look for</h3>
+            <ul>
+              <li>A city with high rent can still have a relatively low ratio if local incomes are also high. Compare a city’s position in the bars with its position in the scatter plot.</li>
+              <li>Cities in the same subregion can sit far apart in the ranking, so check individual cities as well as subregions.</li>
+            </ul>
+          </div>
+          <div class="takeaways__col caveats">
+            <h3>Keep in mind</h3>
+            <ul>
+              <li>The ratio is an <strong>area-level</strong> comparison, not a measure of any household’s actual rent burden.</li>
+              <li>Median income covers <em>all</em> households, including homeowners, not only renters.</li>
+              <li>The 30% line is a common point of reference, not a judgment about whether a city is affordable for you.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="next-step">Rents in this module are 2024 averages. Next, see how rents have moved since 2020 and where they are now. <a href="#trends">Go to Rent Trends →</a></p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 3 · HISTORICAL RENT TRENDS
+         Owner: Kenneth Choi
+         Dashboard URL and size: js/config.js → dashboards.module3
+         ==================================================================== -->
+    <section id="trends" class="section module" aria-labelledby="m3-title">
+      <div class="container">
+        <header class="module__header">
+          <p class="eyebrow">Module 3 · by Kenneth Choi</p>
+          <h2 id="m3-title">Historical Rent Trends</h2>
+          <p class="module__question">How have rents changed across cities and subregions since 2020?</p>
+        </header>
+
+        <div class="module__intro">
+          <div class="prose">
+            <p>
+              Monthly typical rents for the 60 cities with a complete record from
+              January 2020 to August 2026. Small multiples show the percent change for
+              each subregion against its median; a dollar time series compares your
+              cities with the Bay Area median, with 2024 (the year used in Modules 1
+              and 2) shaded. A ranked chart and comparison cards give exact values,
+              and a final scatter plot asks which cities were cheaper in 2024 but have
+              risen faster since 2020.
+            </p>
+            <p>
+              Headline figures shown in the dashboard for August 2026: a median rent
+              of <strong>$3,348</strong> across the 60 cities, a typical city’s change
+              of <strong>+24.6%</strong> since January 2020, and
+              <strong>+6.0%</strong> over the past 12 months. “Typical city” means the
+              median city, not a population-weighted average.
+            </p>
+          </div>
+          <aside class="howto" aria-label="How to use Module 3">
+            <h3>How to use</h3>
+            <ol>
+              <li>Pick up to three cities (City 1–3) at the top of the dashboard.</li>
+              <li>Compare them with their subregion median (dark line); other cities are light gray.</li>
+              <li>Use <strong>Rank cities by</strong> and <strong>Change Period</strong> on the ranked chart; click a city there to make it City 1.</li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+
+      <div class="viz" data-viz="module3">
+        <div class="viz__frame" tabindex="0" role="region" aria-label="Interactive Tableau dashboard: Historical Rent Trends (scrolls horizontally on narrow screens)">
+          <p class="viz__status" role="status">Interactive dashboard loads as you scroll here.</p>
+        </div>
+        <p class="viz__fallback">
+          <span class="viz__narrow-hint">This dashboard is 1200px wide. Scroll sideways within the frame, or</span>
+          <a data-viz-link="module3" href="#about-data" target="_blank" rel="noopener">Open in Tableau Public ↗</a>
+          <span class="viz__reset">Use <strong>Revert</strong> in the toolbar below the dashboard to reset.</span>
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="takeaways">
+          <div class="takeaways__col">
+            <h3>What to look for</h3>
+            <ul>
+              <li>Whether your cities have tracked, led or lagged their subregion since 2020, and how many months each spent below its January 2020 rent (shown on the cards).</li>
+              <li>The last scatter plot places 2024 average rent against change since 2020: cities above and left of the dashed lines cost less than the typical city in 2024 but rose faster.</li>
+            </ul>
+          </div>
+          <div class="takeaways__col caveats">
+            <h3>Keep in mind</h3>
+            <ul>
+              <li>These are <strong>rents, not home prices</strong>.</li>
+              <li>Past change describes what happened; it is not a forecast.</li>
+              <li>Ten cities in Modules 1 and 2 are omitted here because their monthly records are incomplete (listed in the dashboard footnote).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Cross-module example. Values as displayed in the published dashboards;
+             update if the dashboards change. -->
+        <div class="trace">
+          <h3>Putting it together: one city across all three modules</h3>
+          <p>
+            Following Sunnyvale through the three dashboards shows how the views
+            complement each other. Values are as displayed in the published dashboards.
+          </p>
+          <dl class="trace__grid">
+            <div>
+              <dt><a href="#rent-commute">1 · Rent &amp; Commute</a></dt>
+              <dd>$3,391 average monthly rent (2024); 23.0 min mean commute</dd>
+            </div>
+            <div>
+              <dt><a href="#affordability">2 · Affordability</a></dt>
+              <dd>21.86% rent-to-income ratio</dd>
+            </div>
+            <div>
+              <dt><a href="#trends">3 · Rent Trends</a></dt>
+              <dd>$3,932 typical rent in Aug 2026; +23% since Jan 2020</dd>
+            </div>
+          </dl>
+          <p class="note">
+            The modules answer different questions with different time windows, so
+            the rent in Module 3 (August 2026) differs from the 2024 average used in
+            Modules 1 and 2.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         USABILITY STUDY & DESIGN EVOLUTION
+         Source: docs/USABILITY_FINDINGS.md (public-safe summary only;
+         never add participant records or raw notes here)
+         ==================================================================== -->
+    <section id="usability" class="section section--alt" aria-labelledby="usability-title">
+      <div class="container">
+        <header class="module__header">
+          <p class="eyebrow">Usability study</p>
+          <h2 id="usability-title">What we learned from testing and how we responded</h2>
+        </header>
+
+        <h3>Design evolution since the midterm</h3>
+        <ol class="evolution" aria-label="Design evolution">
+          <li>
+            <span class="evolution__title">Midterm prototypes</span>
+            Each team member built an initial interactive Tableau dashboard for their module.
+          </li>
+          <li>
+            <span class="evolution__title">Usability testing</span>
+            Nine participants, three per module, completed tasks and a debrief. Issues were prioritized with MoSCoW.
+          </li>
+          <li>
+            <span class="evolution__title">Design refinement</span>
+            Module owners revised their dashboards to address the Must Have and Should Have findings below, then republished them to Tableau Public.
+          </li>
+          <li>
+            <span class="evolution__title">Website integration</span>
+            The three dashboards were brought together on this site with shared guidance, interpretation notes, caveats and data documentation.
+          </li>
+        </ol>
+
+        <div class="prose">
+          <p>
+            The table separates what we <strong>observed</strong> in testing from the
+            <strong>design response</strong> visible in the final dashboards.
+            Priorities are those assigned in each module’s original usability study
+            (Must, Should, Could, Won’t).
+          </p>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Usability findings and design responses">
+          <table class="findings">
+            <caption class="visually-hidden">Usability findings by module, with priority and design response</caption>
+            <thead>
+              <tr>
+                <th scope="col">Module</th>
+                <th scope="col">What we observed</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Design response in the final dashboard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" rowspan="4">1 · Rent &amp; Commute</th>
+                <td>Two of three participants confused the selected-city colors with preference-match status.</td>
+                <td><span class="tag tag--must">Must</span></td>
+                <td>Clarified color roles; cards now show ✓/✗ symbols and an explicit reason when a city misses a criterion.</td>
+              </tr>
+              <tr>
+                <td>The legend label “Other cities” was ambiguous.</td>
+                <td><span class="tag tag--should">Should</span></td>
+                <td>Legend relabeled to <em>Meets both criteria</em> / <em>Does not meet criteria</em>.</td>
+              </tr>
+              <tr>
+                <td>An unexplained trendline drew attention.</td>
+                <td><span class="tag tag--should">Should</span></td>
+                <td>Trendline removed.</td>
+              </tr>
+              <tr>
+                <td>It was unclear where to start.</td>
+                <td><span class="tag tag--should">Should</span></td>
+                <td>Instructions rewritten to start with the user’s own budget and commute limit.</td>
+              </tr>
+              <tr>
+                <th scope="row" rowspan="2">2 · Affordability</th>
+                <td>All three participants were confused by how the city and subregion filters interact.</td>
+                <td><span class="tag tag--must">Must</span></td>
+                <td>Both filters default to (All); on-dashboard text explains that they combine and that Revert resets them.</td>
+              </tr>
+              <tr>
+                <td>Participants expected an affordability ranking; some labels were unclear.</td>
+                <td><span class="tag tag--should">Should</span></td>
+                <td>Bars sorted by ratio, metric defined on the dashboard, labels made readable, and the 30% guide line described.</td>
+              </tr>
+              <tr>
+                <th scope="row" rowspan="3">3 · Rent Trends</th>
+                <td>All three participants needed some explanation of chart elements.</td>
+                <td><span class="tag tag--must">Must</span></td>
+                <td>“Start here” guide added, plus notes explaining the median lines and the ranked chart.</td>
+              </tr>
+              <tr>
+                <td>Exact rents were hard to locate.</td>
+                <td><span class="tag tag--must">Must</span></td>
+                <td>Comparison cards show current rent and changes for each selected city.</td>
+              </tr>
+              <tr>
+                <td>Selected cities needed more emphasis; rent was mistaken for property prices.</td>
+                <td><span class="tag tag--should">Should</span></td>
+                <td>Selected cities highlighted in color; subtitle states “typical monthly rent, not home prices.”</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Lower-priority findings (Could Have, such as a geographic reference map) are summarized under project priorities below and listed as future work.</p>
+
+        <div class="two-col">
+          <div>
+            <h3>Priorities across the project</h3>
+            <dl class="moscow">
+              <dt><span class="tag tag--must">Must</span></dt>
+              <dd>Clearer interpretation, and clearer filtering and key values.</dd>
+              <dt><span class="tag tag--should">Should</span></dt>
+              <dd>Better starting guidance, labels, and consistent comparisons across views.</dd>
+              <dt><span class="tag tag--could">Could</span></dt>
+              <dd>Geographic and housing context.</dd>
+              <dt><span class="tag tag--wont">Won’t (this version)</span></dt>
+              <dd>Property-level search, individual commute prediction, home-buying analysis.</dd>
+            </dl>
+            <p>We focused on interpretation and navigation rather than adding features.</p>
+          </div>
+          <div class="caveats">
+            <h3>Limits of this evidence</h3>
+            <ul>
+              <li>This was a small qualitative study, not a measurement of task success rates.</li>
+              <li>Some participants received guidance during tasks.</li>
+              <li>The redesigned dashboards have <strong>not</strong> yet been re-tested with users, so we do not claim measured improvements.</li>
+              <li>Known remaining issue: in Module 3, some line-end labels in the dollar chart can still overlap.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT & DATA: team, goals, audience, sources, methods, tools, future
+         ==================================================================== -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <header class="module__header">
+          <p class="eyebrow">About the project</p>
+          <h2 id="about-title">About &amp; Data</h2>
+        </header>
+
+        <div class="two-col">
+          <div>
+            <h3>Goal</h3>
+            <p>
+              Help renters compare Bay Area cities on rent, commute, rent relative to
+              local income, and recent rent changes, and weigh those factors by
+              their own priorities rather than follow a single ranking.
+            </p>
+            <h3>Intended audience</h3>
+            <p>
+              Current and prospective Bay Area renters choosing between cities.
+              This project is <em>not</em> a listing finder, a personalized commute
+              calculator, a home-price analysis, or an individual household
+              affordability tool.
+            </p>
+          </div>
+          <div>
+            <h3>Course</h3>
+            <p>
+              UC Berkeley School of Information, MIDS W209 Data Visualization, Fall 2026.
+            </p>
+            <p data-demo-video hidden><a href="#" target="_blank" rel="noopener">Watch the 2–3 minute demo video ↗</a></p>
+          </div>
+        </div>
+
+        <!-- TEAM & CONTRIBUTIONS: draft for final team review.
+             Each member should confirm their own entry before submission. -->
+        <h3 id="team">Team &amp; contributions</h3>
+        <div class="team">
+          <div class="team__member">
+            <p class="team__name">Sangmin Lee</p>
+            <p class="team__module">Module 1 · Rent &amp; Commute Explorer</p>
+            <ul>
+              <li>Rent &amp; Commute Explorer development</li>
+              <li>Module 1 usability testing and design refinement</li>
+            </ul>
+            <p class="team__label">Project-wide</p>
+            <ul>
+              <li>Project coordination and initial analytical direction</li>
+              <li>Foundational cross-sectional data preparation and integration</li>
+              <li>Exploratory data analysis</li>
+              <li>Consolidation of the team’s usability study findings and report</li>
+              <li>Website development, Tableau integration, GitHub repository setup and deployment coordination</li>
+            </ul>
+          </div>
+          <div class="team__member">
+            <p class="team__name">Arya Kapoor</p>
+            <p class="team__module">Module 2 · Rental Affordability Explorer</p>
+            <ul>
+              <li>Rental affordability analysis</li>
+              <li>Rental Affordability Explorer development</li>
+              <li>Module 2 usability testing and design refinement</li>
+            </ul>
+          </div>
+          <div class="team__member">
+            <p class="team__name">Kenneth Choi</p>
+            <p class="team__module">Module 3 · Historical Rent Trends</p>
+            <ul>
+              <li>Longitudinal rental data preparation and analysis</li>
+              <li>Historical Rent Trends dashboard development</li>
+              <li>Module 3 usability testing and design refinement</li>
+            </ul>
+          </div>
+        </div>
+        <p class="team__note">
+          All team members contributed to project discussions and to the development
+          and refinement of their respective modules.
+        </p>
+
+        <h3 id="about-data">Data sources</h3>
+        <ul class="sources">
+          <li>
+            <a href="https://www.zillow.com/research/data/" target="_blank" rel="noopener">Zillow Observed Rent Index (ZORI)</a>
+            is a repeat-rent index of typical market rents. It does not represent
+            individual listings or the rent current households actually pay.
+          </li>
+          <li>
+            <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noopener">U.S. Census Bureau, American Community Survey (ACS) 2024 5-Year Estimates</a>:
+            median household income and mean travel time to work. The estimates
+            pool survey data from 2020–2024. City-level values are available through the
+            <a href="https://api.census.gov/data/2024/acs/acs5/profile.html" target="_blank" rel="noopener">ACS 2024 5-Year Data Profiles API</a>.
+          </li>
+        </ul>
+
+        <h3>Coverage and methods by module</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Data coverage by module">
+          <table class="coverage">
+            <thead>
+              <tr>
+                <th scope="col">Module</th>
+                <th scope="col">Cities</th>
+                <th scope="col">Rent measure</th>
+                <th scope="col">Other measure</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1 · Rent &amp; Commute</th>
+                <td>70</td>
+                <td>ZORI, 2024 average monthly rent</td>
+                <td>ACS mean commute time (residents’ one-way commute)</td>
+              </tr>
+              <tr>
+                <th scope="row">2 · Affordability</th>
+                <td>70</td>
+                <td>ZORI, 2024 typical monthly rent</td>
+                <td>ACS median household income; ratio = 12 × rent ÷ income × 100</td>
+              </tr>
+              <tr>
+                <th scope="row">3 · Rent Trends</th>
+                <td>60</td>
+                <td>ZORI, monthly, Jan 2020–Aug 2026</td>
+                <td>None (rent only)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">ZORI and ACS figures are combined at the city level. Module 3 includes only cities with a complete monthly record.</p>
+
+        <div class="two-col">
+          <div class="caveats">
+            <h3>Limitations</h3>
+            <ul>
+              <li>City-level figures hide variation between neighborhoods, property types and unit sizes.</li>
+              <li>Modules 1–2 pair 2024 rents with ACS estimates pooled over 2020–2024; Module 3 runs to August 2026.</li>
+              <li>The three dashboards cover different sets of cities and their filters are not linked.</li>
+              <li>Commute times describe residents overall, not a trip to any particular workplace.</li>
+              <li>Historical trends are descriptive and do not predict future rents.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Why Tableau?</h3>
+            <ul>
+              <li><strong>Interactive exploratory analysis.</strong> Our questions depend on each renter’s priorities, so users need to set their own thresholds, filter and select cities. Tableau parameters, filters, highlighting and tooltips support this directly.</li>
+              <li><strong>Rapid prototyping.</strong> Each of us could build and revise a working dashboard quickly, without writing custom chart code.</li>
+              <li><strong>Usability-driven iteration.</strong> Findings from testing, such as legends, labels, sorting, instructions and comparison cards, could be addressed and republished within the same workbook.</li>
+              <li><strong>Tableau Public embedding.</strong> Published dashboards can be embedded in a website with the official Embedding API while keeping full interactivity and the reset toolbar.</li>
+            </ul>
+            <h3>Website and collaboration</h3>
+            <p>
+              Visualization development happened in Tableau. Separately, this website
+              is plain HTML, CSS and a small amount of JavaScript that embeds the three
+              published dashboards and adds the surrounding narrative. We used
+              <strong>GitHub</strong> for version control and collaboration, and
+              <strong>Vercel</strong> to host and deploy the static site.
+            </p>
+            <h3>With more time</h3>
+            <ul>
+              <li>A reference map for geographic context</li>
+              <li>Transit accessibility</li>
+              <li>Rents by bedroom and bathroom count</li>
+              <li>Neighborhood-level rents</li>
+              <li>More flexible cross-city comparisons</li>
+              <li>Personalized affordability and commute analysis</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        <strong>Where Should I Rent?</strong> · UC Berkeley School of Information, MIDS W209 Data Visualization, Fall 2026 ·
+        Sangmin Lee, Arya Kapoor, Kenneth Choi
+      </p>
+      <p>
+        Data: Zillow Observed Rent Index; U.S. Census Bureau ACS 2024 5-Year Estimates.
+        Interactive dashboards hosted on Tableau Public:
+        <a data-viz-link="module1" href="#about-data" target="_blank" rel="noopener">Module 1</a> ·
+        <a data-viz-link="module2" href="#about-data" target="_blank" rel="noopener">Module 2</a> ·
+        <a data-viz-link="module3" href="#about-data" target="_blank" rel="noopener">Module 3</a>
+      </p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">
+      JavaScript is needed to embed the dashboards. View them directly on Tableau Public:
+      <a href="https://public.tableau.com/app/profile/sangmin.sandy.lee/viz/bay_area_rent_commute_explorer_revised/RentCommuteDashboard">Module 1</a>,
+      <a href="https://public.tableau.com/app/profile/arya.kapoor6521/viz/BayAreaRentalAffordability2024/BayAreaAffordability">Module 2</a>,
+      <a href="https://public.tableau.com/app/profile/kenneth.choi/viz/BayAreaHousingTrends_17948673341600/HousingTrends">Module 3</a>.
+      <!-- Keep in sync with js/config.js -->
+    </div>
+  </noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
