@@ -1,0 +1,15 @@
+# Private reference materials
+reference/
+
+# macOS
+.DS_Store
+
+# Environment variables
+.env
+.env.*
+
+# Vercel
+.vercel/
+
+# Dependencies
+node_modules/
